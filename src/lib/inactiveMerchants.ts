@@ -29,6 +29,10 @@ export const INACTIVE_MERCHANTS: InactiveMerchant[] = [
     from: "2026-11-18",
     note: "vioi.ro — 2Performant a anunțat pe 6 nov. 2026 închiderea programului pe 18 nov. 2026",
   },
+  {
+    merchant: "primefarma",
+    note: "primefarma.ro — „Bad links to inactive partners” din 2Performant pe 24–25 nov. 2026 (referrer farmatic.ro și m.baidu.com)",
+  },
 ];
 
 function inactiveEntries(now = new Date()): InactiveMerchant[] {
