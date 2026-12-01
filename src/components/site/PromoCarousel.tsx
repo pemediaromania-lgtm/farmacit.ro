@@ -27,6 +27,17 @@ const ESIMPATIC_SLIDE: Slide = {
   rel: "sponsored noopener",
 };
 
+// Oferta de advertorial a rețelei TIC Network (Paul, 2026-12-01) — duce la pagina /advertorial, cu contact pe WhatsApp.
+const ADVERTORIAL_SLIDE: Slide = {
+  name: "TIC Network",
+  href: "/advertorial",
+  src: "/promo/advertorial-tic-network-320.webp",
+  alt: "Advertorial 10 euro, disponibil în rețeaua TIC Network",
+  width: 320,
+  height: 320,
+  rel: "",
+};
+
 const KEY = "oferte_carusel";
 const EVENT = "oferte-carusel";
 const AUTOPLAY_MS = 6000;
@@ -43,7 +54,8 @@ function buildSlides(): Slide[] {
     height: b.height,
     rel: "sponsored nofollow noopener",
   }));
-  return now < ESIMPATIC_ENDS_AT ? [ESIMPATIC_SLIDE, ...partners] : partners;
+  const own = now < ESIMPATIC_ENDS_AT ? [ESIMPATIC_SLIDE, ADVERTORIAL_SLIDE] : [ADVERTORIAL_SLIDE];
+  return [...own, ...partners];
 }
 
 function subscribe(onChange: () => void): () => void {
@@ -174,8 +186,8 @@ export function PromoCarousel() {
               <a
                 key={s.src}
                 href={s.href}
-                target="_blank"
-                rel={s.rel}
+                target={s.href.startsWith("/") ? undefined : "_blank"}
+                rel={s.rel || undefined}
                 aria-hidden={i !== index}
                 tabIndex={i === index ? undefined : -1}
                 className={`absolute inset-0 transition-opacity duration-500 ${
